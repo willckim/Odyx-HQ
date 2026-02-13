@@ -1,10 +1,8 @@
 services:
   relay:
     build:
-      # Sets the build context to the root 'odyx-hq' folder
       context: ..
-      # Points to the Dockerfile located in that root folder
-      dockerfile: Dockerfile 
+      dockerfile: Dockerfile
     ports:
       - "8080:8080"
     environment:
@@ -18,7 +16,6 @@ services:
         condition: service_healthy
     command: ["npm", "run", "dev"]
     volumes:
-      # Mount only source code — never shadow /app/dist or /app/node_modules
       - ./src:/app/src
       - ./prisma:/app/prisma
       - /app/node_modules
@@ -31,9 +28,9 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: odyx
-      POSTGRES_PASSWORD: REDACTED
-      POSTGRES_DB: odyx
+      POSTGRES_USER: ${POSTGRES_USER:-odyx}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-odyx}
     ports:
       - "5432:5432"
     volumes:
@@ -48,9 +45,9 @@ services:
     image: redis:7-alpine
     ports:
       - "6379:6379"
-    command: redis-server --requirepass REDACTED
+    command: redis-server --requirepass ${REDIS_PASSWORD}
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "REDACTED", "ping"]
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
       interval: 5s
       timeout: 3s
       retries: 5
