@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Odyx — Universal AI Checkout Agent",
+    "description": "Extension name"
+  },
+  "appDescription": {
+    "message": "Execute intents across any website. Pay tickets, complete checkouts, and fill forms with conversational AI — secured by Stripe ACP.",
+    "description": "Extension description"
+  }
+}

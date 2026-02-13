@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "Odyx — Universal AI Checkout Agent",
+  "version": "1.0.0",
+  "description": "Execute intents across any website. Pay tickets, complete checkouts, and fill forms with conversational AI — secured by Stripe ACP.",
+  "minimum_chrome_version": "116",
+  "author": "Odyx Inc.",
+  "homepage_url": "https://odyx.ai",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png"
+    },
+    "default_title": "Open Odyx"
+  },
+  "side_panel": {
+    "default_path": "overlay/overlay.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content-script.js"], 
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "storage",
+    "alarms",
+    "offscreen",
+    "scripting",
+    "webNavigation",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>", 
+    "http://localhost:3000/*", 
+    "http://localhost:8080/*",
+    "https://relay.odyx.ai/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; connect-src http://localhost:3000 http://localhost:8080 https://relay.odyx.ai wss://relay.odyx.ai https://js.stripe.com; img-src 'self' data: blob:; font-src 'self'; frame-src https://js.stripe.com; base-uri 'self'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/fonts/*",
+        "assets/icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+O",
+        "mac": "Command+Shift+O"
+      },
+      "description": "Toggle Odyx overlay"
+    },
+    "quick-intent": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+I",
+        "mac": "Command+Shift+I"
+      },
+      "description": "Quick intent input"
+    }
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://odyx.ai/*",
+      "https://*.odyx.ai/*"
+    ]
+  },
+  "incognito": "not_allowed",
+  "offline_enabled": false,
+  "default_locale": "en"
+}

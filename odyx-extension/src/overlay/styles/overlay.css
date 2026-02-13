@@ -1,0 +1,546 @@
+/* ─── Odyx Side Panel Styles ─── */
+
+:root {
+  --odyx-bg: #ffffff;
+  --odyx-bg-secondary: #f5f5f7;
+  --odyx-text: #1d1d1f;
+  --odyx-text-secondary: #6e6e73;
+  --odyx-border: #d2d2d7;
+  --odyx-primary: #0071e3;
+  --odyx-primary-hover: #0077ed;
+  --odyx-danger: #ff3b30;
+  --odyx-success: #34c759;
+  --odyx-warning: #ff9500;
+  --odyx-radius: 12px;
+  --odyx-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --odyx-bg: #1c1c1e;
+    --odyx-bg-secondary: #2c2c2e;
+    --odyx-text: #f5f5f7;
+    --odyx-text-secondary: #98989d;
+    --odyx-border: #38383a;
+    --odyx-primary: #0a84ff;
+    --odyx-primary-hover: #409cff;
+    --odyx-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* ─── Reset ─── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--odyx-bg);
+  color: var(--odyx-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#odyx-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Panel Container ─── */
+
+.odyx-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── Header ─── */
+
+.odyx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--odyx-border);
+  background: var(--odyx-bg-secondary);
+  flex-shrink: 0;
+}
+
+.odyx-logo {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.odyx-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.odyx-btn-icon {
+  background: none;
+  border: none;
+  color: var(--odyx-text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.odyx-btn-icon:hover {
+  background: var(--odyx-border);
+}
+
+/* ─── Status Bar ─── */
+
+.odyx-status-bar {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--odyx-border);
+  font-size: 12px;
+  color: var(--odyx-text-secondary);
+  min-height: 20px;
+  flex-shrink: 0;
+}
+
+.odyx-status-bar:empty {
+  display: none;
+}
+
+.odyx-status-executing .odyx-status-text { color: var(--odyx-primary); }
+.odyx-status-healing .odyx-status-text { color: var(--odyx-warning); }
+.odyx-status-complete .odyx-status-text { color: var(--odyx-success); }
+.odyx-status-error .odyx-status-text { color: var(--odyx-danger); }
+
+.odyx-step-indicators {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.odyx-step-done { color: var(--odyx-success); }
+.odyx-step-active { color: var(--odyx-primary); }
+.odyx-step-pending { color: var(--odyx-text-secondary); }
+
+/* ─── Chat ─── */
+
+.odyx-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.odyx-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.odyx-message {
+  max-width: 90%;
+}
+
+.odyx-message-user {
+  align-self: flex-end;
+}
+
+.odyx-message-agent,
+.odyx-message-system {
+  align-self: flex-start;
+}
+
+.odyx-message-role {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--odyx-text-secondary);
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.odyx-message-content {
+  padding: 8px 12px;
+  border-radius: 10px;
+  word-wrap: break-word;
+}
+
+.odyx-message-user .odyx-message-content {
+  background: var(--odyx-primary);
+  color: #fff;
+}
+
+.odyx-message-agent .odyx-message-content {
+  background: var(--odyx-bg-secondary);
+}
+
+.odyx-message-system .odyx-message-content {
+  background: transparent;
+  border: 1px solid var(--odyx-border);
+  font-size: 12px;
+  color: var(--odyx-text-secondary);
+}
+
+/* ─── Input ─── */
+
+.odyx-input-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--odyx-border);
+  background: var(--odyx-bg-secondary);
+  flex-shrink: 0;
+}
+
+.odyx-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--odyx-border);
+  border-radius: 8px;
+  background: var(--odyx-bg);
+  color: var(--odyx-text);
+  font-size: 14px;
+  outline: none;
+}
+
+.odyx-input:focus {
+  border-color: var(--odyx-primary);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.2);
+}
+
+.odyx-send-btn {
+  padding: 8px 16px;
+  background: var(--odyx-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.odyx-send-btn:hover:not(:disabled) {
+  background: var(--odyx-primary-hover);
+}
+
+.odyx-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── HITL Modal ─── */
+
+.odyx-hitl-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.odyx-hitl-modal {
+  background: var(--odyx-bg);
+  border-radius: var(--odyx-radius);
+  padding: 20px;
+  width: 100%;
+  max-width: 320px;
+  box-shadow: var(--odyx-shadow);
+}
+
+.odyx-hitl-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.odyx-hitl-icon {
+  width: 24px;
+  height: 24px;
+  background: var(--odyx-warning);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.odyx-hitl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.odyx-hitl-detail {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.odyx-hitl-label {
+  color: var(--odyx-text-secondary);
+}
+
+.odyx-hitl-steps {
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--odyx-bg-secondary);
+  border-radius: 8px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.odyx-hitl-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.odyx-hitl-step-icon {
+  width: 16px;
+  text-align: center;
+}
+
+.odyx-hitl-step-done { color: var(--odyx-success); }
+.odyx-hitl-step-current { color: var(--odyx-primary); }
+.odyx-hitl-step-pending { color: var(--odyx-text-secondary); }
+
+.odyx-hitl-footer {
+  display: flex;
+  gap: 8px;
+}
+
+.odyx-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.odyx-btn-cancel {
+  background: var(--odyx-bg-secondary);
+  color: var(--odyx-text);
+  border: 1px solid var(--odyx-border);
+}
+
+.odyx-btn-cancel:hover {
+  background: var(--odyx-border);
+}
+
+.odyx-btn-approve {
+  background: var(--odyx-success);
+  color: #fff;
+}
+
+.odyx-btn-approve:hover {
+  opacity: 0.9;
+}
+
+.odyx-hitl-security {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--odyx-text-secondary);
+}
+
+/* ─── In-Feed Scanner ─── */
+
+.odyx-feed-scan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.odyx-feed-scan-bar {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--odyx-primary);
+  animation: odyx-feed-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes odyx-feed-pulse {
+  0%, 100% { opacity: 0.3; width: 24px; }
+  50% { opacity: 1; width: 40px; }
+}
+
+.odyx-feed-scan-text {
+  font-size: 12px;
+  color: var(--odyx-text-secondary);
+}
+
+/* ─── In-Feed Thought Log ─── */
+
+.odyx-feed-thought {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 1px 0;
+}
+
+.odyx-feed-thought-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--odyx-text-secondary);
+  flex-shrink: 0;
+  margin-top: 5px;
+  opacity: 0.5;
+}
+
+.odyx-feed-thought-text {
+  font-size: 11px;
+  color: var(--odyx-text-secondary);
+  line-height: 1.3;
+}
+
+/* ─── In-Feed Intent Cards ─── */
+
+.odyx-feed-intents {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.odyx-feed-intents-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--odyx-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.odyx-feed-intent-card {
+  background: var(--odyx-bg-secondary);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.odyx-feed-intent-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.odyx-feed-intent-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.odyx-feed-intent-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.odyx-feed-intent-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--odyx-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odyx-feed-intent-conf {
+  font-size: 11px;
+  color: var(--odyx-text-secondary);
+}
+
+.odyx-feed-intent-btn {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--odyx-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  text-align: center;
+}
+
+.odyx-feed-intent-btn:hover:not(:disabled) {
+  background: var(--odyx-primary-hover);
+}
+
+.odyx-feed-intent-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ─── Typing Indicator ─── */
+
+.odyx-typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px !important;
+}
+
+.odyx-typing-indicator span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--odyx-text-secondary);
+  animation: odyx-typing-bounce 1.4s ease-in-out infinite;
+}
+
+.odyx-typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.odyx-typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes odyx-typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* ─── Scrollbar ─── */
+
+.odyx-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.odyx-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.odyx-messages::-webkit-scrollbar-thumb {
+  background: var(--odyx-border);
+  border-radius: 2px;
+}
